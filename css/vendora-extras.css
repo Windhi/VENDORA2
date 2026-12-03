@@ -1,0 +1,180 @@
+/* VENDORA extras: warna, sisi kiri-kanan, blur latar, animasi, spesifikasi, mobile. Dimuat paling akhir. */
+:root{
+  --band-sky:#e3f1fa;--band-lilac:#ece7f8;--band-butter:#fbf0c8;--band-sage:#e2ecde;
+  --tilt:0deg;
+}
+html[data-theme=dark]{--band-sky:#10294d;--band-lilac:#1b2652;--band-butter:#2b2a3a;--band-sage:#17304a}
+html{-webkit-tap-highlight-color:transparent}
+.scroll-progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:120;background:var(--coral);transform:scaleX(0);transform-origin:left;pointer-events:none}
+
+/* Header satu baris di desktop, pencarian kembali normal di tablet dan ponsel */
+@media(min-width:1101px){.site-header{flex-wrap:nowrap}.search-box{width:clamp(170px,15vw,240px)}}
+@media(max-width:1100px) and (min-width:761px){.search-box{width:220px}}
+@media(max-width:760px){.search-box{width:100%;flex:1 1 100%;order:5}.site-header{gap:10px}}
+
+/* Pita warna antar bagian supaya halaman tidak datar */
+.category-section{position:relative;background:var(--band-sky);box-shadow:0 0 0 100vmax var(--band-sky);clip-path:inset(0 -100vmax);margin-top:32px;padding:48px 0 56px}
+.newsletter-section{position:relative;background:var(--band-lilac);box-shadow:0 0 0 100vmax var(--band-lilac);clip-path:inset(0 -100vmax);border-top:0;padding:56px 0 72px}
+.catalog-head h2{display:inline-block;background:linear-gradient(transparent 62%,var(--butter) 62%);padding:0 4px;margin-left:-4px}
+html[data-theme=dark] .catalog-head h2{background:none}
+
+/* Hero lebih hidup: stiker miring di atas foto */
+.sticker{position:absolute;z-index:3;padding:9px 16px;border-radius:12px;font:700 .9rem var(--ff-head);color:#13294b;box-shadow:var(--shadow);transform:rotate(var(--tilt))}
+.st-a{top:22px;right:22px;background:var(--butter);--tilt:4deg}
+.st-b{top:78px;right:46px;background:var(--lilac);--tilt:-3deg}
+.st-c{top:22px;left:22px;background:var(--coral);color:#fff;--tilt:-4deg}
+
+/* Foto produk: satu bingkai, latar berwarna per kartu; foto berlatar putih menyatu lewat multiply */
+.product-image-wrap img{mix-blend-mode:multiply}
+html[data-theme=dark] .product-image-wrap img{mix-blend-mode:normal}
+.product-image-wrap img[src^="assets/"]{object-fit:contain;padding:16%}
+.product-card:nth-child(4n+1) .product-image-wrap{background:var(--band-sky)}
+.product-card:nth-child(4n+2) .product-image-wrap{background:var(--band-butter)}
+.product-card:nth-child(4n+3) .product-image-wrap{background:var(--band-lilac)}
+.product-card:nth-child(4n+4) .product-image-wrap{background:var(--band-sage)}
+
+/* Kartu: miring halus mengikuti kursor, tertekan saat diklik */
+@media(hover:hover) and (pointer:fine){
+  .product-card{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
+  .product-card:hover{box-shadow:var(--shadow-lg)}
+  .product-card:hover .product-image-wrap img{transform:scale(1.07);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+}
+.product-card.is-pressed{transform:scale(.965)!important;transition:transform .12s}
+.vx-ready .product-card{opacity:0;translate:0 22px;transition:opacity .5s ease,translate .5s cubic-bezier(.2,.8,.2,1),box-shadow .2s,border-color .15s}
+.vx-ready .product-card.vx-in{opacity:1;translate:0 0}
+
+/* Blur latar saat produk, keranjang, atau modal dibuka */
+.overlay{background:rgba(19,41,75,.38);-webkit-backdrop-filter:blur(10px) saturate(1.15);backdrop-filter:blur(10px) saturate(1.15)}
+
+/* Modal membesar dari posisi kartu yang diklik */
+@media(min-width:761px){
+  .modal{transform:translate(-50%,-46%) scale(.8);transform-origin:var(--ox,50%) var(--oy,50%);transition:transform .42s cubic-bezier(.2,.9,.25,1.08),opacity .25s,visibility .3s}
+  .modal.open{transform:translate(-50%,-50%) scale(1)}
+}
+
+/* Tombol: riak, terbang ke keranjang, lencana membal */
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:vxRipple .55s ease-out forwards;pointer-events:none}
+@keyframes vxRipple{to{transform:scale(1);opacity:0}}
+.button,.quick-add,.cart-button{position:relative;overflow:hidden}
+.fly-dot{position:fixed;z-index:130;width:16px;height:16px;border-radius:50%;background:var(--coral);pointer-events:none;transition:transform .7s cubic-bezier(.5,0,.8,.4),opacity .7s}
+.bump{animation:vxBump .4s ease}
+@keyframes vxBump{40%{transform:scale(1.35)}}
+
+/* Tabel spesifikasi */
+.spec-table{width:100%;margin-top:14px;border-collapse:collapse;font-size:.92rem}
+.spec-table caption{text-align:left;font:700 1rem var(--ff-head);padding-bottom:8px}
+.spec-table th,.spec-table td{text-align:left;padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+.spec-table th{width:38%;color:var(--muted);font-weight:600}
+.spec-table tr:nth-child(odd){background:var(--surface2)}
+
+/* Panel samping kiri-kanan untuk layar lebar */
+.side-rail{display:none}
+@media(min-width:1780px){
+  :root{--wrap:1280px}
+  .side-rail{display:grid;gap:14px;align-content:start;position:fixed;top:132px;width:224px;max-height:calc(100vh - 156px);overflow:auto;z-index:20;scrollbar-width:none}
+  .rail-left{left:calc(50% - var(--wrap)/2 - 248px)}.rail-right{right:calc(50% - var(--wrap)/2 - 248px)}
+}
+.rail-card{padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.rail-card h3{font-size:.98rem;margin-bottom:10px}
+.rail-card.sky{background:var(--band-sky)}.rail-card.butter{background:var(--band-butter)}.rail-card.lilac{background:var(--band-lilac)}
+.rail-card p{font-size:.86rem;color:var(--muted)}
+.rail-list{display:grid;gap:2px}
+.rail-link{display:flex;justify-content:space-between;gap:8px;width:100%;padding:8px 10px;border:0;border-radius:10px;background:none;text-align:left;font-weight:600;font-size:.92rem;transition:background .15s,transform .15s}
+.rail-link small{color:var(--muted);font-weight:500}
+.rail-link:hover,.rail-link.is-on{background:var(--surface2);transform:translateX(3px)}
+.rail-link.is-on{box-shadow:inset 3px 0 0 var(--coral)}
+.rail-top{display:flex;align-items:center;gap:10px;width:100%;padding:6px;border:0;border-radius:12px;background:none;text-align:left}
+.rail-top:hover{background:var(--surface2)}
+.rail-top img{width:46px;height:46px;border-radius:10px;object-fit:cover;background:var(--surface2);mix-blend-mode:multiply}
+.rail-top img[src^="assets/"]{object-fit:contain;padding:5px}
+.rail-top span{display:grid;min-width:0;font-size:.86rem}.rail-top b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail-top small{color:var(--muted)}
+.rail-code{display:flex;justify-content:space-between;width:100%;margin-top:6px;padding:9px 12px;border:1.5px dashed var(--text);border-radius:10px;background:transparent;font-weight:700;font-size:.88rem}
+.rail-code:hover{background:rgba(255,255,255,.5)}
+
+/* Ponsel: sentuh nyaman, tanpa kemiringan, ruang untuk navigasi bawah */
+@media(max-width:760px){
+  .sticker{font-size:.78rem;padding:6px 11px}.st-b{display:none}
+  .spec-table th{width:44%}
+  .category-section{padding:32px 0 36px}
+  .catalog-head h2{font-size:1.5rem}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .product-card:hover{box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .vx-ready .product-card{opacity:1;translate:0 0;transition:none}
+  .modal{transition:opacity .2s,visibility .2s}.ripple,.fly-dot{display:none}
+}
+
+/* ===== Tahap 4: perbaikan klik, ilustrasi produk, panel samping otomatis, animasi tambahan ===== */
+img[src^="data:image/svg"]{object-fit:contain!important;padding:6%}
+.rail-top img[src^="data:image/svg"]{padding:3px}
+
+/* Perbaikan klik: aturan hover lama menimpa miring kartu; delay animasi tidak lagi menempel */
+@media(hover:hover) and (pointer:fine){
+  .product-card:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)}
+}
+.vx-ready .product-card{transition:opacity .5s ease,translate .5s cubic-bezier(.2,.8,.2,1),transform .18s ease-out,box-shadow .2s,border-color .15s}
+.product-card.is-pressed{transition:transform .1s}
+.sticker{pointer-events:none}
+
+/* Panel samping: muncul setelah hero, hilang otomatis menjelang bagian bawah atau saat modal terbuka */
+.side-rail{opacity:0;pointer-events:none;transition:opacity .45s,translate .6s cubic-bezier(.2,.8,.2,1);z-index:15}
+.rail-left{translate:-36px 0}.rail-right{translate:36px 0}
+.rails-on .side-rail{opacity:1;pointer-events:auto;translate:0 0}
+.rails-on .rail-card{animation:vxUp .55s both}
+.rails-on .rail-card:nth-child(2){animation-delay:.1s}.rails-on .rail-card:nth-child(3){animation-delay:.2s}
+.rail-card.butter{rotate:-1.4deg}.rail-card.lilac{rotate:1.2deg}.rail-card.sky{rotate:-.8deg}
+.rail-card{transition:rotate .3s,box-shadow .3s}.rail-card:hover{rotate:0deg;box-shadow:var(--shadow)}
+.fx-dot{position:fixed;z-index:140;width:9px;height:9px;border-radius:50%;pointer-events:none}
+
+/* Animasi: hero */
+.hero-visual{overflow:hidden;border-radius:20px}
+.hero-photo{animation:vxKen 20s ease-in-out infinite alternate;translate:0 var(--py,0px)}
+@keyframes vxKen{from{scale:1}to{scale:1.07}}
+.sticker{animation:vxBob 4.5s ease-in-out infinite}.st-b{animation-duration:5.6s;animation-delay:-1.2s}.st-c{animation-duration:5s;animation-delay:-2.4s}
+@keyframes vxBob{50%{translate:0 -7px}}
+.vx-w{display:inline-block;animation:vxWord .75s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 80ms + 150ms)}
+@keyframes vxWord{from{opacity:0;transform:translateY(.55em) rotate(3deg)}}
+@keyframes vxUp{from{opacity:0;transform:translateY(16px)}}
+@keyframes vxPop{from{opacity:0;transform:scale(.94)}}
+body{animation:vxFade .6s ease both}@keyframes vxFade{from{opacity:0}}
+
+/* Muncul saat scroll untuk judul dan bagian besar */
+.vx-ready .vx-rise{opacity:0;translate:0 26px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.8,.2,1)}
+.vx-ready .vx-rise.vx-in{opacity:1;translate:0 0}
+
+/* Kategori, tombol, kartu */
+.category-card:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 14px 26px -16px rgba(19,41,75,.55)}
+.category-card:hover .category-art{transform:scale(1.14) rotate(-7deg)}
+.category-art{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.category-card.active .category-art{animation:vxHop 1.6s ease-in-out infinite}
+@keyframes vxHop{50%{translate:0 -5px}}
+.product-card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.4),transparent 60%);opacity:0;transition:opacity .25s;pointer-events:none}
+.product-card:hover::after{opacity:1}
+.product-name{background:linear-gradient(var(--coral),var(--coral)) 0 100%/0 2px no-repeat;transition:background-size .3s;width:fit-content}
+.product-card:hover .product-name{background-size:100% 2px}
+.product-card:hover .product-price{color:var(--accent)}
+.quick-add::after{display:block;content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);translate:-120% 0;transition:translate .6s;pointer-events:none}
+.quick-add:hover::after{translate:120% 0}
+.compare-icon-button:hover .ic{animation:vxWig .5s}
+@keyframes vxWig{25%{rotate:-18deg}75%{rotate:18deg}}
+.icon-button:active,.filter-chip:active,.cart-button:active,.close-button:active{transform:scale(.93)}
+.site-header.is-scrolled{box-shadow:0 10px 26px -18px rgba(19,41,75,.55)}
+.help-fab{animation:vxNudge 7s ease-in-out infinite}@keyframes vxNudge{92%,100%{transform:none}95%{transform:translateY(-6px)}97%{transform:translateY(0)}}
+.back-to-top:hover .ic{animation:vxHop .7s infinite}
+.toast.show{animation:vxPop .35s cubic-bezier(.3,1.5,.5,1)}
+
+/* Isi modal produk masuk bergantian */
+.modal.open .gallery-stage{animation:vxPop .55s both}
+.modal.open .detail-info>*{animation:vxUp .5s both}
+.modal.open .detail-info>*:nth-child(1){animation-delay:.08s}.modal.open .detail-info>*:nth-child(2){animation-delay:.14s}
+.modal.open .detail-info>*:nth-child(3){animation-delay:.2s}.modal.open .detail-info>*:nth-child(4){animation-delay:.26s}
+.modal.open .detail-info>*:nth-child(5){animation-delay:.32s}.modal.open .detail-info>*:nth-child(6){animation-delay:.38s}
+.modal.open .spec-table tr{animation:vxUp .4s both}
+
+@media(prefers-reduced-motion:reduce){
+  .hero-photo,.sticker,.help-fab,.category-card.active .category-art,.rails-on .rail-card,body,.modal.open .detail-info>*,.modal.open .gallery-stage{animation:none}
+  .vx-ready .vx-rise{opacity:1;translate:0 0;transition:none}.vx-w{animation:none}
+}
+@media(hover:none){.category-card:hover{transform:none}.sticker{animation-duration:6s}}

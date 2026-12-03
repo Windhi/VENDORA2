@@ -1,0 +1,107 @@
+/* VENDORA "Toko Pojok": etalase kayu, tenda belang, label harga, papan kapur, struk. Dimuat paling akhir. */
+:root{--edge:#13294b;--shade:#13294b;--wood:#c9a066;--wood-d:#a47a43;--chalk:#243f3a;--tile:#fffdf8}
+html[data-theme=dark]{--edge:#4a73b0;--shade:#050d1f;--chalk:#1d3a36;--tile:#13274a}
+
+/* Tenda belang di atas halaman */
+.announcement{position:relative;z-index:70;margin-bottom:26px;padding:10px 16px;background:repeating-linear-gradient(90deg,#f26b5b 0 36px,#fbf4e6 36px 72px);color:#13294b}
+.announcement::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;pointer-events:none;background:repeating-linear-gradient(90deg,#f26b5b 0 36px,#fbf4e6 36px 72px);-webkit-mask:radial-gradient(circle 18px at 18px 0,#000 97%,transparent) 0 0/36px 18px repeat-x;mask:radial-gradient(circle 18px at 18px 0,#000 97%,transparent) 0 0/36px 18px repeat-x}
+.announcement span,.announcement p{background:#fffdf8;color:#13294b;padding:3px 14px;border-radius:999px;border:2px solid #13294b}
+.announcement a{background:#13294b;color:#fbf4e6;padding:3px 12px;border-radius:999px}
+
+/* Header dan tombol bergaya stiker */
+.cart-button{border:2px solid var(--edge);box-shadow:3px 3px 0 var(--shade);background:var(--butter);color:#13294b}
+.cart-button:active{box-shadow:none;translate:3px 3px}
+.icon-button,.search-box,.filter-chip,.sort-control{border:2px solid var(--edge)}
+
+/* Hero: jendela etalase berbingkai kayu, teks di papan kapur */
+.hero-visual{border:10px solid var(--wood);border-radius:12px;box-shadow:0 0 0 2px var(--edge),inset 0 0 0 2px rgba(0,0,0,.22),8px 8px 0 var(--shade)}
+.hero-content{background:var(--chalk);color:#fbf4e6;border:0;border-radius:10px;outline:2px dashed rgba(251,244,230,.5);outline-offset:-10px;box-shadow:6px 6px 0 var(--shade)}
+.hero-content h1,.hero-content .eyebrow{color:#fbf4e6}
+.hero-content p,.hero-facts dd{color:#cfe0d9}
+.hero-facts dt{color:var(--butter)}
+.hero-facts{border-top:2px dashed rgba(251,244,230,.35)}
+.hero-content .button-primary{background:var(--butter);color:#13294b;border:2px solid #13294b}
+.hero-content .button-quiet,.hero-content .button-outline{border-color:#fbf4e6;color:#fbf4e6;background:transparent}
+.sticker{border:2px solid #13294b;box-shadow:3px 3px 0 var(--shade)}
+
+/* Kategori: lembar stiker dengan garis potong putus-putus */
+.category-card:nth-child(n){border:2px dashed var(--edge)}
+.category-card:nth-child(odd){rotate:-.8deg}.category-card:nth-child(even){rotate:.8deg}
+.category-card:hover{rotate:0deg}
+
+/* Judul katalog: papan nama kapur */
+.catalog-head h2{background:var(--chalk);color:#fbf4e6;padding:6px 18px;border-radius:8px;border:2px solid var(--edge);box-shadow:4px 4px 0 var(--shade);rotate:-1deg;margin-left:0}
+
+/* Kartu produk: label gantung di atas rak kayu */
+.product-card{border:2px solid var(--edge);border-radius:14px;box-shadow:5px 5px 0 var(--shade);background:var(--surface)}
+.product-card:hover{box-shadow:9px 9px 0 var(--shade);border-color:var(--edge)}
+.product-card:nth-child(4n+1) .product-image-wrap{background:#e3f1fa}
+.product-card:nth-child(4n+2) .product-image-wrap{background:#fbf0c8}
+.product-card:nth-child(4n+3) .product-image-wrap{background:#ece7f8}
+.product-card:nth-child(4n+4) .product-image-wrap{background:#e2ecde}
+html[data-theme=dark] .product-image-wrap img{mix-blend-mode:multiply}
+.product-image-wrap{border-bottom:0}
+.product-image-wrap::after{display:block;content:"";position:absolute;top:auto;left:0;right:0;bottom:0;width:auto;height:12px;transform:none!important;opacity:1!important;transition:none;border-radius:0;background:linear-gradient(var(--wood),var(--wood-d));border-top:2px solid var(--edge)}
+.product-price{position:relative;display:inline-block;padding:2px 12px 2px 20px;background:var(--butter);color:#13294b;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%)}
+.product-price::before{content:"";position:absolute;left:8px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--surface)}
+.product-card:hover .product-price{color:#13294b}
+.product-badge{rotate:-5deg;border:2px solid var(--edge);border-radius:6px;box-shadow:2px 2px 0 var(--shade);top:14px;left:10px}
+.heart-button,.compare-icon-button{border:2px solid var(--edge)}
+.quick-add{background:var(--butter);color:#13294b;border:2px solid var(--edge);border-radius:8px;box-shadow:2px 2px 0 var(--shade)}
+.quick-add:active{box-shadow:none;translate:2px 2px}
+.card-actions .detail-link{border:2px solid var(--edge);border-radius:8px}
+
+/* Promo: papan kapur berbingkai kayu */
+.promo-strip{background:var(--chalk);border:10px solid var(--wood);border-radius:10px;box-shadow:6px 6px 0 var(--shade),inset 0 0 0 2px rgba(0,0,0,.25)}
+.promo-copy{outline:2px dashed rgba(251,244,230,.4);outline-offset:-14px}
+.newsletter-card{position:relative;border:2px solid var(--edge);box-shadow:5px 5px 0 var(--shade);rotate:1deg}
+
+/* Panel samping: kertas catatan dengan selotip */
+.rail-card{position:relative;border:2px solid var(--edge);box-shadow:4px 4px 0 var(--shade);border-radius:10px}
+.rail-card::before{content:"";position:absolute;top:-9px;left:50%;width:54px;height:16px;margin-left:-27px;background:rgba(246,220,138,.88);rotate:-3deg;border-radius:2px;pointer-events:none}
+
+/* Modal dan keranjang: modal bergaya stiker, keranjang seperti struk belanja */
+.modal{border:2px solid var(--edge);box-shadow:8px 8px 0 var(--shade);border-radius:14px}
+.drawer{border-radius:0;border-left:2px dashed var(--edge)}
+.summary-row{border-bottom:1px dashed var(--line);padding:6px 0}
+.summary-row b,.cart-item b{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.total-row{border-top:2px solid var(--edge);border-bottom:0;font-size:1.15rem}
+
+/* Footer: tepi bergerigi seperti sobekan struk */
+.site-footer{position:relative;margin-top:16px}
+.site-footer::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:14px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14'%3E%3Cpath d='M0 14 14 0 28 14z' fill='%2313294b'/%3E%3C/svg%3E") repeat-x bottom/28px 14px}
+
+@media(max-width:760px){
+  .hero-visual{border-width:6px}
+  .product-card{box-shadow:3px 3px 0 var(--shade)}
+  .announcement{margin-bottom:22px}
+  .category-card:nth-child(n){rotate:0deg}
+}
+@media(prefers-reduced-motion:reduce){.category-card:nth-child(n),.catalog-head h2,.newsletter-card{rotate:0deg}}
+
+/* Perbaikan klik di Firefox: tanpa transform 3D pada kartu, hanya angkat halus */
+@media(hover:hover) and (pointer:fine){
+  .product-card,.product-card:hover{transform:none;will-change:auto}
+  .product-card:hover,.vx-ready .product-card.vx-in:hover{translate:0 -4px}
+}
+.product-image-wrap img:not([src^="data:image/svg"]):not([src^="assets/categories"]){object-fit:cover;padding:0}
+
+/* Hero: teks langsung di halaman (tanpa kotak), foto di jendela etalase di sebelahnya. Tidak ada lagi yang bertumpuk. */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center;padding:36px 0 28px}
+.hero-content{grid-area:auto;align-self:center;justify-self:stretch;max-width:none;margin:0;padding:0;background:none;color:var(--text);border:0;border-radius:0;outline:0;box-shadow:none}
+.hero-content h1{color:var(--text);font-size:clamp(2.3rem,4.2vw,3.7rem);max-width:14ch}
+.hero-content .eyebrow{color:var(--accent)}
+.hero-content p{color:var(--muted)}
+.hero-facts{max-width:460px;border-top:2px dashed var(--line)}
+.hero-facts dt{color:var(--text)}
+.hero-facts dd{color:var(--muted)}
+.hero-content .button-primary{background:var(--cta);color:#fff;border:2px solid var(--edge);box-shadow:3px 3px 0 var(--shade)}
+.hero-content .button-primary:active{box-shadow:none;translate:3px 3px}
+.hero-content .button-quiet,.hero-content .button-outline{background:transparent;color:var(--text);border:2px solid var(--edge)}
+html[data-theme=dark] .hero-content .button-primary{background:var(--butter);color:#13294b}
+.hero-visual{grid-area:auto;min-height:0;max-height:none;aspect-ratio:5/4.2}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;gap:28px;padding:24px 0 20px}
+  .hero-content h1{max-width:none}
+  .hero-visual{aspect-ratio:4/3}
+}
